@@ -1,0 +1,101 @@
+<div class="page-container">
+  <div class="flex-between mb-24">
+    <div>
+      <h1 style="font-size:28px;font-weight:700">{{ isEdit ? 'Edit Event' : 'Create New Event' }}</h1>
+      <p style="color:#666;margin-top:4px">{{ isEdit ? 'Update event details' : 'Fill in the details to create a new event' }}</p>
+    </div>
+    <a mat-button routerLink="/organizer/my-events">
+      <mat-icon>arrow_back</mat-icon> Back
+    </a>
+  </div>
+
+  <mat-card style="border-radius:12px;max-width:800px">
+    <mat-card-content style="padding:32px">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Event Title</mat-label>
+          <input matInput formControlName="title" placeholder="e.g. Spring Workshop 2026">
+          <mat-icon matSuffix>title</mat-icon>
+          @if (form.get('title')?.hasError('required')) {
+            <mat-error>Title is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="4"
+                    placeholder="Describe your event..."></textarea>
+          @if (form.get('description')?.hasError('required')) {
+            <mat-error>Description is required</mat-error>
+          }
+        </mat-form-field>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
+          <mat-form-field appearance="outline">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location">
+            <mat-icon matSuffix>location_on</mat-icon>
+            @if (form.get('location')?.hasError('required')) {
+              <mat-error>Location is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              @for (cat of categories; track cat) {
+                <mat-option [value]="cat">{{ cat }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput type="datetime-local" formControlName="startDate">
+            @if (form.get('startDate')?.hasError('required')) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput type="datetime-local" formControlName="endDate">
+            @if (form.get('endDate')?.hasError('required')) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Capacity</mat-label>
+            <input matInput type="number" formControlName="capacity" min="1">
+            <mat-icon matSuffix>people</mat-icon>
+            @if (form.get('capacity')?.hasError('required')) {
+              <mat-error>Required</mat-error>
+            } @else if (form.get('capacity')?.hasError('min')) {
+              <mat-error>Minimum 1</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Image URL (optional)</mat-label>
+          <input matInput formControlName="imageUrl" placeholder="https://...">
+          <mat-icon matSuffix>image</mat-icon>
+        </mat-form-field>
+
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+          <a mat-stroked-button routerLink="/organizer/my-events">Cancel</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || form.invalid">
+            @if (loading) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              {{ isEdit ? 'Update Event' : 'Create Event' }}
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

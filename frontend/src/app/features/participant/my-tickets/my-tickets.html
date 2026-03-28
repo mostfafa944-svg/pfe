@@ -1,0 +1,97 @@
+<div class="page-container">
+  <h1 style="font-size:28px;font-weight:700;margin-bottom:8px">My Tickets</h1>
+  <p style="color:#666;margin-bottom:24px">Manage your event reservations</p>
+
+  @if (loading) {
+    <div class="flex-center" style="height:300px"><mat-spinner></mat-spinner></div>
+  } @else if (tickets.length === 0) {
+    <div class="flex-center" style="flex-direction:column;height:300px;gap:16px;color:#999">
+      <mat-icon style="font-size:64px;height:64px;width:64px">confirmation_number</mat-icon>
+      <p style="font-size:18px">No tickets yet</p>
+      <a mat-raised-button color="primary" routerLink="/participant/events">Browse Events</a>
+    </div>
+  } @else {
+    @if (activeTickets.length > 0) {
+      <h2 class="section-title">Active Tickets ({{ activeTickets.length }})</h2>
+      <div class="cards-grid mb-24">
+        @for (ticket of activeTickets; track ticket.id) {
+          <mat-card class="ticket-card active">
+            <mat-card-header>
+              <mat-icon mat-card-avatar color="primary">confirmation_number</mat-icon>
+              <mat-card-title>{{ ticket.eventTitle }}</mat-card-title>
+              <mat-card-subtitle>{{ ticket.eventStartDate | date:'mediumDate' }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="ticket-info">
+                <mat-icon>location_on</mat-icon>
+                <span>{{ ticket.eventLocation }}</span>
+              </div>
+              <div class="ticket-info">
+                <mat-icon>schedule</mat-icon>
+                <span>Reserved on {{ ticket.reservedAt | date:'mediumDate' }}</span>
+              </div>
+              <div class="qr-container">
+                @if (ticket.qrCodeImage) {
+                  <img [src]="ticket.qrCodeImage" alt="QR Code" class="qr-img">
+                } @else {
+                  <div class="qr-placeholder">
+                    <mat-icon style="font-size:64px;height:64px;width:64px;color:#ccc">qr_code_2</mat-icon>
+                  </div>
+                }
+                <p class="qr-hint">Show this at the entrance</p>
+                <p class="qr-code-text">{{ ticket.qrCode }}</p>
+              </div>
+            </mat-card-content>
+            <mat-card-actions>
+              <button mat-stroked-button color="warn"
+                      [disabled]="cancellingId === ticket.id"
+                      (click)="cancel(ticket.id)">
+                @if (cancellingId === ticket.id) {
+                  <mat-spinner diameter="16"></mat-spinner>
+                } @else {
+                  Cancel Ticket
+                }
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    }
+
+    @if (usedTickets.length > 0) {
+      <h2 class="section-title">Past Events ({{ usedTickets.length }})</h2>
+      <div class="cards-grid mb-24">
+        @for (ticket of usedTickets; track ticket.id) {
+          <mat-card class="ticket-card used">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>check_circle</mat-icon>
+              <mat-card-title>{{ ticket.eventTitle }}</mat-card-title>
+              <mat-card-subtitle>{{ ticket.eventStartDate | date:'mediumDate' }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <span class="status-chip used">Attended</span>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    }
+
+    @if (cancelledTickets.length > 0) {
+      <h2 class="section-title">Cancelled ({{ cancelledTickets.length }})</h2>
+      <div class="cards-grid">
+        @for (ticket of cancelledTickets; track ticket.id) {
+          <mat-card class="ticket-card cancelled">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>cancel</mat-icon>
+              <mat-card-title>{{ ticket.eventTitle }}</mat-card-title>
+              <mat-card-subtitle>{{ ticket.eventStartDate | date:'mediumDate' }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <span class="status-chip cancelled">Cancelled</span>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,222 @@
+<svg viewBox="0 0 1100 820" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="1100" height="820" fill="#f8f9fb"/>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2d40" letter-spacing="0.5">Event Management &amp; Ticketing System</text>
+  <text x="550" y="54" text-anchor="middle" font-size="11" fill="#7a8fa6" letter-spacing="2">GLOBAL USE CASE DIAGRAM  ·  PFE 2025–2026</text>
+  <line x1="180" y1="64" x2="920" y2="64" stroke="#dde3ea" stroke-width="1.5"/>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  SYSTEM BOUNDARY                        -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="210" y="74" width="720" height="718" rx="12" fill="#ffffff" stroke="#b0bec5" stroke-width="1.5" stroke-dasharray="8,5"/>
+  <text x="570" y="92" text-anchor="middle" font-size="10" fill="#90a4ae" letter-spacing="3" font-weight="600">SYSTEM BOUNDARY</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  MODULE 1 — AUTH (top)                  -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="280" y="102" width="580" height="96" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="570" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5" letter-spacing="2">AUTHENTICATION</text>
+
+  <ellipse cx="390" cy="156" rx="78" ry="22" fill="#fff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="390" y="160" text-anchor="middle" font-size="11" fill="#3730a3">Register</text>
+
+  <ellipse cx="570" cy="156" rx="78" ry="22" fill="#fff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="570" y="160" text-anchor="middle" font-size="11" fill="#3730a3">Login / Logout</text>
+
+  <ellipse cx="750" cy="156" rx="78" ry="22" fill="#fff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="750" y="160" text-anchor="middle" font-size="11" fill="#3730a3">Manage Profile</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  MODULE 2 — EVENT MGMT (mid-left)       -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="228" y="222" width="250" height="260" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="353" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a" letter-spacing="2">EVENT MANAGEMENT</text>
+
+  <ellipse cx="353" cy="276" rx="88" ry="21" fill="#fff" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="353" y="280" text-anchor="middle" font-size="11" fill="#15803d">Browse &amp; Search</text>
+
+  <ellipse cx="353" cy="325" rx="88" ry="21" fill="#fff" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="353" y="329" text-anchor="middle" font-size="11" fill="#15803d">View Event Details</text>
+
+  <ellipse cx="353" cy="374" rx="88" ry="21" fill="#fff" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="353" y="378" text-anchor="middle" font-size="11" fill="#15803d">Create Event</text>
+
+  <ellipse cx="353" cy="423" rx="88" ry="21" fill="#fff" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="353" y="427" text-anchor="middle" font-size="11" fill="#15803d">Update / Delete</text>
+
+  <ellipse cx="353" cy="459" rx="88" ry="21" fill="#fff" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="353" y="463" text-anchor="middle" font-size="11" fill="#15803d">Publish / Archive</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  MODULE 3 — TICKETING (mid-right)       -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="662" y="222" width="250" height="260" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="787" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb" letter-spacing="2">TICKETING SYSTEM</text>
+
+  <ellipse cx="787" cy="276" rx="88" ry="21" fill="#fff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="787" y="280" text-anchor="middle" font-size="11" fill="#1d4ed8">Reserve Ticket</text>
+
+  <ellipse cx="787" cy="325" rx="88" ry="21" fill="#fff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="787" y="329" text-anchor="middle" font-size="11" fill="#1d4ed8">Cancel Ticket</text>
+
+  <ellipse cx="787" cy="374" rx="88" ry="21" fill="#fff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="787" y="378" text-anchor="middle" font-size="11" fill="#1d4ed8">Generate QR Code</text>
+
+  <ellipse cx="787" cy="423" rx="88" ry="21" fill="#fff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="787" y="427" text-anchor="middle" font-size="11" fill="#1d4ed8">Email Notification</text>
+
+  <ellipse cx="787" cy="459" rx="88" ry="21" fill="#fff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="787" y="463" text-anchor="middle" font-size="11" fill="#1d4ed8">View Booking History</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  MODULE 4 — ATTENDANCE (bot-left)       -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="228" y="504" width="250" height="192" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="353" y="522" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" letter-spacing="2">ATTENDANCE</text>
+
+  <ellipse cx="353" cy="558" rx="88" ry="21" fill="#fff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="353" y="562" text-anchor="middle" font-size="11" fill="#92400e">Scan QR at Entry</text>
+
+  <ellipse cx="353" cy="607" rx="88" ry="21" fill="#fff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="353" y="611" text-anchor="middle" font-size="11" fill="#92400e">Validate Ticket</text>
+
+  <ellipse cx="353" cy="656" rx="88" ry="21" fill="#fff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="353" y="660" text-anchor="middle" font-size="11" fill="#92400e">Track Attendance Live</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  MODULE 5 — ANALYTICS (bot-right)       -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="662" y="504" width="250" height="240" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2"/>
+  <text x="787" y="522" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed" letter-spacing="2">ANALYTICS &amp; ADMIN</text>
+
+  <ellipse cx="787" cy="558" rx="88" ry="21" fill="#fff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="787" y="562" text-anchor="middle" font-size="11" fill="#6d28d9">View Analytics</text>
+
+  <ellipse cx="787" cy="607" rx="88" ry="21" fill="#fff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="787" y="611" text-anchor="middle" font-size="11" fill="#6d28d9">Export Statistics</text>
+
+  <ellipse cx="787" cy="656" rx="88" ry="21" fill="#fff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="787" y="660" text-anchor="middle" font-size="11" fill="#6d28d9">Manage Users &amp; Roles</text>
+
+  <ellipse cx="787" cy="705" rx="88" ry="21" fill="#fff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="787" y="709" text-anchor="middle" font-size="11" fill="#6d28d9">Monitor System Activity</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  «include» arrows (inside system)       -->
+  <!-- ─────────────────────────────────────── -->
+  <!-- Reserve → Generate QR -->
+  <line x1="787" y1="297" x2="787" y2="353" stroke="#93c5fd" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="800" y="330" font-size="9" fill="#6b7280">«include»</text>
+
+  <!-- Reserve → Email Notification -->
+  <line x1="787" y1="297" x2="787" y2="402" stroke="#93c5fd" stroke-width="1" stroke-dasharray="5,3" opacity="0.5"/>
+
+  <!-- Scan QR → Validate -->
+  <line x1="353" y1="579" x2="353" y2="586" stroke="#fbbf24" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="366" y="596" font-size="9" fill="#6b7280">«include»</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  ACTOR — PARTICIPANT (left)             -->
+  <!-- ─────────────────────────────────────── -->
+  <!-- Stick figure -->
+  <circle cx="80" cy="290" r="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="80" y="296" text-anchor="middle" font-size="14">👤</text>
+  <line x1="80" y1="308" x2="80" y2="342" stroke="#475569" stroke-width="1.8"/>
+  <line x1="55" y1="323" x2="105" y2="323" stroke="#475569" stroke-width="1.8"/>
+  <line x1="80" y1="342" x2="60" y2="368" stroke="#475569" stroke-width="1.8"/>
+  <line x1="80" y1="342" x2="100" y2="368" stroke="#475569" stroke-width="1.8"/>
+  <text x="80" y="386" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Participant</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  ACTOR — ORGANIZER (left-lower)         -->
+  <!-- ─────────────────────────────────────── -->
+  <circle cx="80" cy="574" r="18" fill="#dcfce7" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="80" y="580" text-anchor="middle" font-size="14">🎯</text>
+  <line x1="80" y1="592" x2="80" y2="626" stroke="#475569" stroke-width="1.8"/>
+  <line x1="55" y1="607" x2="105" y2="607" stroke="#475569" stroke-width="1.8"/>
+  <line x1="80" y1="626" x2="60" y2="652" stroke="#475569" stroke-width="1.8"/>
+  <line x1="80" y1="626" x2="100" y2="652" stroke="#475569" stroke-width="1.8"/>
+  <text x="80" y="670" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Organizer</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  ACTOR — ADMINISTRATOR (right)          -->
+  <!-- ─────────────────────────────────────── -->
+  <circle cx="1020" cy="620" r="18" fill="#fef9c3" stroke="#facc15" stroke-width="1.8"/>
+  <text x="1020" y="626" text-anchor="middle" font-size="14">🛡️</text>
+  <line x1="1020" y1="638" x2="1020" y2="672" stroke="#475569" stroke-width="1.8"/>
+  <line x1="995" y1="653" x2="1045" y2="653" stroke="#475569" stroke-width="1.8"/>
+  <line x1="1020" y1="672" x2="1000" y2="698" stroke="#475569" stroke-width="1.8"/>
+  <line x1="1020" y1="672" x2="1040" y2="698" stroke="#475569" stroke-width="1.8"/>
+  <text x="1020" y="716" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Administrator</text>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  PARTICIPANT LINES                      -->
+  <!-- ─────────────────────────────────────── -->
+  <line x1="98" y1="283" x2="312" y2="150" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="290" x2="492" y2="150" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="296" x2="672" y2="150" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="305" x2="265" y2="276" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="312" x2="265" y2="325" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="318" x2="699" y2="276" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="324" x2="699" y2="325" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="98" y1="330" x2="699" y2="459" stroke="#38bdf8" stroke-width="1.1"/>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  ORGANIZER LINES                        -->
+  <!-- ─────────────────────────────────────── -->
+  <line x1="98" y1="568" x2="492" y2="156" stroke="#4ade80" stroke-width="1.1" opacity="0.5"/>
+  <line x1="98" y1="574" x2="265" y2="374" stroke="#4ade80" stroke-width="1.1"/>
+  <line x1="98" y1="579" x2="265" y2="423" stroke="#4ade80" stroke-width="1.1"/>
+  <line x1="98" y1="583" x2="265" y2="459" stroke="#4ade80" stroke-width="1.1"/>
+  <line x1="98" y1="588" x2="265" y2="558" stroke="#4ade80" stroke-width="1.1"/>
+  <line x1="98" y1="593" x2="265" y2="656" stroke="#4ade80" stroke-width="1.1"/>
+  <line x1="98" y1="598" x2="699" y2="558" stroke="#4ade80" stroke-width="1.1"/>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  ADMINISTRATOR LINES                    -->
+  <!-- ─────────────────────────────────────── -->
+  <line x1="1002" y1="613" x2="828" y2="156" stroke="#facc15" stroke-width="1.1" opacity="0.5"/>
+  <line x1="1002" y1="620" x2="875" y2="558" stroke="#facc15" stroke-width="1.1"/>
+  <line x1="1002" y1="625" x2="875" y2="607" stroke="#facc15" stroke-width="1.1"/>
+  <line x1="1002" y1="630" x2="875" y2="656" stroke="#facc15" stroke-width="1.1"/>
+  <line x1="1002" y1="635" x2="875" y2="705" stroke="#facc15" stroke-width="1.1"/>
+  <line x1="1002" y1="609" x2="265" y2="276" stroke="#facc15" stroke-width="1.1" opacity="0.3"/>
+
+  <!-- ─────────────────────────────────────── -->
+  <!--  LEGEND                                 -->
+  <!-- ─────────────────────────────────────── -->
+  <rect x="228" y="718" width="680" height="80" rx="8" fill="#f1f5f9" stroke="#dde3ea" stroke-width="1.2"/>
+
+  <line x1="248" y1="745" x2="290" y2="745" stroke="#475569" stroke-width="1.3"/>
+  <text x="298" y="749" font-size="10" fill="#475569">Association</text>
+
+  <line x1="380" y1="745" x2="422" y2="745" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="430" y="749" font-size="10" fill="#475569">«include»</text>
+
+  <circle cx="252" cy="770" r="7" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="266" y="774" font-size="10" fill="#475569">Participant</text>
+
+  <circle cx="352" cy="770" r="7" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="366" y="774" font-size="10" fill="#475569">Organizer</text>
+
+  <circle cx="452" cy="770" r="7" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+  <text x="466" y="774" font-size="10" fill="#475569">Administrator</text>
+
+  <rect x="556" y="763" width="12" height="10" rx="2" fill="none" stroke="#b0bec5" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="574" y="774" font-size="10" fill="#475569">System Boundary</text>
+
+  <rect x="668" y="763" width="10" height="10" rx="2" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="684" y="774" font-size="10" fill="#475569">Auth</text>
+  <rect x="710" y="763" width="10" height="10" rx="2" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="726" y="774" font-size="10" fill="#475569">Events</text>
+  <rect x="762" y="763" width="10" height="10" rx="2" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="778" y="774" font-size="10" fill="#475569">Ticketing</text>
+  <rect x="830" y="763" width="10" height="10" rx="2" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="846" y="774" font-size="10" fill="#475569">Attendance</text>
+  <rect x="668" y="745" width="10" height="10" rx="2" fill="#faf5ff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="684" y="755" font-size="10" fill="#475569">Analytics &amp; Admin</text>
+
+</svg>

@@ -1,0 +1,21 @@
+.sidenav-container {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.sidenav {
+  width: 240px;
+  border-right: none;
+  background: var(--app-sidebar-bg) !important;
+  transition: background 0.3s;
+}
+
+.main-content {
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--app-bg);
+  transition: background 0.3s;
+}

@@ -1,0 +1,36 @@
+<mat-toolbar color="primary" class="navbar">
+  <button mat-icon-button (click)="menuToggle.emit()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="brand">
+    <mat-icon class="brand-icon">event</mat-icon>
+    {{ title }}
+  </span>
+
+  <span class="spacer"></span>
+
+  <!-- iOS-style dark/light toggle -->
+  <app-theme-toggle style="margin-right: 12px"></app-theme-toggle>
+
+  @if (auth.user()) {
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ auth.user()?.firstName }} {{ auth.user()?.lastName }}
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+      <div class="menu-header">
+        <p class="menu-name">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</p>
+        <p class="menu-email">{{ auth.user()?.email }}</p>
+        <span class="role-badge">{{ auth.user()?.role }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Sign out
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar>

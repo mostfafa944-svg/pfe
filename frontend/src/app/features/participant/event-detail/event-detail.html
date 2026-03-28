@@ -1,0 +1,87 @@
+@if (loading) {
+  <div class="flex-center" style="height:400px"><mat-spinner></mat-spinner></div>
+} @else if (!event) {
+  <div class="flex-center" style="height:400px;flex-direction:column;gap:16px;color:#999">
+    <mat-icon style="font-size:64px;height:64px;width:64px">error_outline</mat-icon>
+    <p>Event not found</p>
+    <a mat-button routerLink="/participant/events">Back to Events</a>
+  </div>
+} @else {
+  <div class="page-container">
+    <a mat-button routerLink="/participant/events" class="mb-16" style="display:inline-flex;align-items:center;gap:4px">
+      <mat-icon>arrow_back</mat-icon> Back to Events
+    </a>
+
+    <mat-card class="detail-card">
+      <div class="detail-banner" [style.background]="'linear-gradient(135deg, #3f51b5, #9c27b0)'">
+        <h1>{{ event.title }}</h1>
+        <p>{{ event.organizerName }}</p>
+      </div>
+
+      <mat-card-content>
+        <div class="detail-grid">
+          <div class="detail-main">
+            <h2>About This Event</h2>
+            <p class="description">{{ event.description }}</p>
+          </div>
+
+          <div class="detail-aside">
+            <mat-card class="info-card">
+              <mat-card-content>
+                <div class="info-item">
+                  <mat-icon color="primary">location_on</mat-icon>
+                  <div>
+                    <p class="info-label">Location</p>
+                    <p class="info-value">{{ event.location }}</p>
+                  </div>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="info-item">
+                  <mat-icon color="primary">event</mat-icon>
+                  <div>
+                    <p class="info-label">Start Date</p>
+                    <p class="info-value">{{ event.startDate | date:'fullDate' }}</p>
+                  </div>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="info-item">
+                  <mat-icon color="primary">schedule</mat-icon>
+                  <div>
+                    <p class="info-label">End Date</p>
+                    <p class="info-value">{{ event.endDate | date:'fullDate' }}</p>
+                  </div>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="info-item">
+                  <mat-icon color="primary">people</mat-icon>
+                  <div>
+                    <p class="info-label">Availability</p>
+                    <p class="info-value">{{ spotsLeft }} / {{ event.capacity }} spots left</p>
+                  </div>
+                </div>
+
+                <div class="capacity-bar">
+                  <div class="capacity-fill"
+                    [style.width.%]="(event.registeredCount / event.capacity) * 100">
+                  </div>
+                </div>
+
+                <button mat-raised-button color="primary" class="w-100 mt-16"
+                        [disabled]="spotsLeft === 0 || reserving"
+                        (click)="reserve()">
+                  @if (reserving) {
+                    <mat-spinner diameter="20"></mat-spinner>
+                  } @else if (spotsLeft === 0) {
+                    Fully Booked
+                  } @else {
+                    Reserve My Ticket
+                  }
+                </button>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

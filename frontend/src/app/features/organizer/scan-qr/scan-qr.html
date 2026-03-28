@@ -1,0 +1,79 @@
+<div class="page-container">
+  <div class="flex-between mb-24">
+    <div>
+      <h1 style="font-size:28px;font-weight:700">QR Code Scanner</h1>
+      <p style="color:#666;margin-top:4px">Validate attendee tickets at the entrance</p>
+    </div>
+    <a mat-button [routerLink]="['/organizer/my-events']">
+      <mat-icon>arrow_back</mat-icon> Back
+    </a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start">
+    <!-- Scanner card -->
+    <mat-card style="border-radius:12px">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>qr_code_scanner</mat-icon>
+        <mat-card-title>Enter QR Code</mat-card-title>
+        <mat-card-subtitle>Paste or type the ticket QR code</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content style="padding-top:16px">
+        <form [formGroup]="form" (ngSubmit)="validate()">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>QR Code value</mat-label>
+            <input matInput formControlName="qrCode" placeholder="Scan or paste code...">
+            <mat-icon matSuffix>qr_code</mat-icon>
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit"
+                  class="w-100" [disabled]="loading || form.invalid">
+            @if (loading) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              Validate Ticket
+            }
+          </button>
+        </form>
+
+        @if (result) {
+          <div class="result-box" [class.valid]="result.valid" [class.invalid]="!result.valid">
+            <mat-icon>{{ result.valid ? 'check_circle' : 'cancel' }}</mat-icon>
+            <div>
+              <p class="result-status">{{ result.valid ? 'Valid Ticket' : 'Invalid Ticket' }}</p>
+              <p class="result-message">{{ result.message }}</p>
+              @if (result.ticket) {
+                <p class="result-name">{{ result.ticket.participantName }}</p>
+              }
+            </div>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <!-- History -->
+    <mat-card style="border-radius:12px">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>history</mat-icon>
+        <mat-card-title>Scan History ({{ scanHistory.length }})</mat-card-title>
+        @if (scanHistory.length > 0) {
+          <button mat-button color="warn" style="margin-left:auto" (click)="clearHistory()">Clear</button>
+        }
+      </mat-card-header>
+      <mat-card-content>
+        @if (scanHistory.length === 0) {
+          <p style="color:#999;text-align:center;padding:32px">No scans yet</p>
+        } @else {
+          @for (item of scanHistory; track $index) {
+            <div class="history-item" [class.valid]="item.valid" [class.invalid]="!item.valid">
+              <mat-icon>{{ item.valid ? 'check_circle' : 'cancel' }}</mat-icon>
+              <div>
+                <p class="history-name">{{ item.ticket?.participantName ?? 'Unknown' }}</p>
+                <p class="history-msg">{{ item.message }}</p>
+              </div>
+            </div>
+            <mat-divider></mat-divider>
+          }
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

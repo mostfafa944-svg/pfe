@@ -1,0 +1,41 @@
+<div class="page-container">
+  <h1 style="font-size:28px;font-weight:700;margin-bottom:8px">Global Statistics</h1>
+  <p style="color:#666;margin-bottom:24px">Platform-wide overview</p>
+
+  @if (loading) {
+    <div class="flex-center" style="height:300px"><mat-spinner></mat-spinner></div>
+  } @else {
+    <div class="stats-grid">
+      @for (card of statCards; track card.label) {
+        <mat-card class="stat-card" [style.border-top]="'4px solid ' + card.color">
+          <mat-card-content>
+            <div class="stat-icon" [style.background]="card.bg">
+              <mat-icon [style.color]="card.color">{{ card.icon }}</mat-icon>
+            </div>
+            <p class="stat-value">{{ card.value }}</p>
+            <p class="stat-label">{{ card.label }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <mat-card style="border-radius:12px;margin-top:24px;padding:16px">
+      <mat-card-header>
+        <mat-card-title>Quick Actions</mat-card-title>
+      </mat-card-header>
+      <mat-card-content style="padding-top:16px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a mat-stroked-button routerLink="/admin/users">
+            <mat-icon>manage_accounts</mat-icon> Manage Users
+          </a>
+          <a mat-stroked-button routerLink="/admin/events">
+            <mat-icon>event</mat-icon> View All Events
+          </a>
+          <a mat-stroked-button routerLink="/admin/activity">
+            <mat-icon>history</mat-icon> Activity Log
+          </a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

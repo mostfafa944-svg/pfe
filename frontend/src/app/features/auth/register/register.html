@@ -1,0 +1,142 @@
+<div class="auth-wrapper" style="position:relative">
+
+  <!-- iOS-style toggle top-right -->
+  <div style="position:absolute;top:18px;right:18px;z-index:10">
+    <app-theme-toggle></app-theme-toggle>
+  </div>
+
+  <!-- Left branding panel -->
+  <div class="auth-panel-left">
+    <div class="panel-circle-1"></div>
+    <div class="panel-circle-2"></div>
+    <div class="panel-circle-3"></div>
+
+    <div class="panel-logo">
+      <div class="logo-icon-wrap">
+        <mat-icon>event</mat-icon>
+      </div>
+      <h1>EventHub</h1>
+      <p>Join thousands of people<br>discovering amazing events</p>
+    </div>
+
+    <div class="panel-features">
+      <div class="feature-item">
+        <div class="feature-icon" style="background:rgba(206,147,216,0.2)">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="feature-text">
+          <p>As a Participant</p>
+          <small>Browse, reserve &amp; attend events</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" style="background:rgba(100,181,246,0.2)">
+          <mat-icon>manage_accounts</mat-icon>
+        </div>
+        <div class="feature-text">
+          <p>As an Organizer</p>
+          <small>Create events &amp; manage attendance</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" style="background:rgba(129,199,132,0.2)">
+          <mat-icon>verified</mat-icon>
+        </div>
+        <div class="feature-text">
+          <p>Free to Join</p>
+          <small>No credit card required</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-panel-right">
+    <div class="auth-form-wrap">
+      <div class="auth-header">
+        <div class="auth-header-logo">
+          <mat-icon>event</mat-icon>
+          <span>EventHub</span>
+        </div>
+        <h2>Create your account</h2>
+        <p>Join EventHub and start your journey</p>
+      </div>
+
+      <!-- Role selector -->
+      <p style="font-size:13px;font-weight:600;color:var(--app-text-muted);margin-bottom:10px">
+        I want to join as...
+      </p>
+      <div class="role-selector">
+        <div class="role-option" [class.selected]="selectedRole === 'PARTICIPANT'"
+             (click)="selectedRole = 'PARTICIPANT'">
+          <mat-icon>person</mat-icon>
+          <div class="role-label">Participant</div>
+          <div class="role-desc">Attend events</div>
+        </div>
+        <div class="role-option" [class.selected]="selectedRole === 'ORGANIZER'"
+             (click)="selectedRole = 'ORGANIZER'">
+          <mat-icon>event_note</mat-icon>
+          <div class="role-label">Organizer</div>
+          <div class="role-desc">Create events</div>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+          <mat-form-field appearance="outline">
+            <mat-label>First name</mat-label>
+            <input matInput formControlName="firstName">
+            @if (form.get('firstName')?.hasError('required')) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last name</mat-label>
+            <input matInput formControlName="lastName">
+            @if (form.get('lastName')?.hasError('required')) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email address</mat-label>
+          <input matInput type="email" formControlName="email">
+          <mat-icon matSuffix>email</mat-icon>
+          @if (form.get('email')?.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+          } @else if (form.get('email')?.hasError('email')) {
+            <mat-error>Enter a valid email</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+          } @else if (form.get('password')?.hasError('minlength')) {
+            <mat-error>Minimum 6 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" class="auth-btn" type="submit" [disabled]="loading">
+          @if (loading) {
+            <mat-spinner diameter="22"></mat-spinner>
+          } @else {
+            Create Account
+          }
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a [routerLink]="['/auth/login']">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+</div>

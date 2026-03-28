@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ng build --configuration=development)",
+      "Bash(npm install @angular/animations --legacy-peer-deps)",
+      "Bash(python generate_routes_pdf.py)",
+      "Bash(pip install reportlab -q)",
+      "Bash(start \"\" \"C:\\\\pfep\\\\EventHub_Routes.pdf\")"
+    ]
+  }
+}

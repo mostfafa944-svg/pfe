@@ -1,0 +1,80 @@
+<div class="page-container">
+  <div class="flex-between mb-24">
+    <div>
+      <h1 style="font-size:28px;font-weight:700">Browse Events</h1>
+      <p style="color:#666;margin-top:4px">Discover and reserve your spot at upcoming events</p>
+    </div>
+  </div>
+
+  <!-- Search bar -->
+  <mat-form-field appearance="outline" style="width:100%;max-width:480px;margin-bottom:24px">
+    <mat-label>Search events...</mat-label>
+    <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()">
+    <button matSuffix mat-icon-button (click)="onSearch()">
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <!-- Loading state -->
+  @if (loading) {
+    <div class="flex-center" style="height:300px">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else if (events.length === 0) {
+    <div class="flex-center" style="flex-direction:column;height:300px;gap:16px;color:#999">
+      <mat-icon style="font-size:64px;height:64px;width:64px">event_busy</mat-icon>
+      <p style="font-size:18px">No events found</p>
+    </div>
+  } @else {
+    <div class="cards-grid">
+      @for (event of events; track event.id) {
+        <mat-card class="event-card">
+          <div class="event-banner" [style.background]="getBannerColor(event.id)">
+            <mat-icon>event</mat-icon>
+          </div>
+          <mat-card-header>
+            <mat-card-title>{{ event.title }}</mat-card-title>
+            <mat-card-subtitle>{{ event.organizerName }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="event-meta">
+              <div class="meta-item">
+                <mat-icon>location_on</mat-icon>
+                <span>{{ event.location }}</span>
+              </div>
+              <div class="meta-item">
+                <mat-icon>calendar_today</mat-icon>
+                <span>{{ event.startDate | date:'mediumDate' }}</span>
+              </div>
+              <div class="meta-item">
+                <mat-icon>people</mat-icon>
+                <span>{{ availableSpots(event) }} spots left</span>
+              </div>
+            </div>
+            <p class="event-description">{{ event.description }}</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <a mat-button color="primary" [routerLink]="['/participant/events', event.id]">Details</a>
+            <button mat-raised-button color="primary"
+                    [disabled]="availableSpots(event) === 0 || reservingId === event.id"
+                    (click)="reserve(event.id)">
+              @if (reservingId === event.id) {
+                <mat-spinner diameter="18" style="display:inline-block"></mat-spinner>
+              } @else {
+                Reserve Ticket
+              }
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalElements"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[6, 9, 18]"
+      (page)="onPageChange($event)"
+      style="margin-top:24px;background:transparent">
+    </mat-paginator>
+  }
+</div>

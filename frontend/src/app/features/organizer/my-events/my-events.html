@@ -1,0 +1,84 @@
+<div class="page-container">
+  <div class="flex-between mb-24">
+    <div>
+      <h1 style="font-size:28px;font-weight:700">My Events</h1>
+      <p style="color:#666;margin-top:4px">Manage your events</p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/organizer/create-event">
+      <mat-icon>add</mat-icon> New Event
+    </a>
+  </div>
+
+  @if (loading) {
+    <div class="flex-center" style="height:300px"><mat-spinner></mat-spinner></div>
+  } @else if (error) {
+    <div class="flex-center" style="flex-direction:column;height:300px;gap:16px;color:#d32f2f">
+      <mat-icon style="font-size:64px;height:64px;width:64px">error_outline</mat-icon>
+      <p>{{ error }}</p>
+      <button mat-raised-button color="primary" (click)="loadEvents()">Retry</button>
+    </div>
+  } @else if (events.length === 0) {
+    <div class="flex-center" style="flex-direction:column;height:300px;gap:16px;color:#999">
+      <mat-icon style="font-size:64px;height:64px;width:64px">event_note</mat-icon>
+      <p>No events yet. Create your first event!</p>
+      <a mat-raised-button color="primary" routerLink="/organizer/create-event">Create Event</a>
+    </div>
+  } @else {
+    <div class="events-table">
+      @for (event of events; track event.id) {
+        <mat-card class="event-row">
+          <div class="event-row-content">
+            <div class="event-row-main">
+              <h3>{{ event.title }}</h3>
+              <div class="event-row-meta">
+                <span><mat-icon>location_on</mat-icon>{{ event.location }}</span>
+                <span><mat-icon>calendar_today</mat-icon>{{ event.startDate | date:'mediumDate' }}</span>
+                <span><mat-icon>people</mat-icon>{{ event.registeredCount || 0 }} / {{ event.capacity }}</span>
+              </div>
+            </div>
+
+            <div class="event-row-right">
+              <span class="status-chip {{ event.status.toLowerCase() }}">{{ event.status }}</span>
+
+              <button mat-icon-button [matMenuTriggerFor]="actionMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #actionMenu="matMenu">
+                @if (event.status === 'DRAFT') {
+                  <button mat-menu-item (click)="publish(event.id)">
+                    <mat-icon>publish</mat-icon> Publish
+                  </button>
+                }
+                @if (event.status === 'PUBLISHED') {
+                  <button mat-menu-item [routerLink]="['/organizer/scan-qr', event.id]">
+                    <mat-icon>qr_code_scanner</mat-icon> Scan QR
+                  </button>
+                  <button mat-menu-item [routerLink]="['/organizer/analytics', event.id]">
+                    <mat-icon>bar_chart</mat-icon> Analytics
+                  </button>
+                  <button mat-menu-item (click)="archive(event.id)">
+                    <mat-icon>archive</mat-icon> Archive
+                  </button>
+                }
+                <button mat-menu-item [routerLink]="['/organizer/edit-event', event.id]">
+                  <mat-icon>edit</mat-icon> Edit
+                </button>
+                <button mat-menu-item class="delete-item" (click)="delete(event.id)">
+                  <mat-icon color="warn">delete</mat-icon> Delete
+                </button>
+              </mat-menu>
+            </div>
+          </div>
+        </mat-card>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalElements"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPageChange($event)"
+      style="margin-top:16px;background:transparent">
+    </mat-paginator>
+  }
+</div>

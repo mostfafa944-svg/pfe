@@ -1,0 +1,5 @@
+<div class="toggle-switch" [class.dark]="theme.isDark()" (click)="theme.toggle()">
+  <div class="toggle-thumb">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </div>
+</div>

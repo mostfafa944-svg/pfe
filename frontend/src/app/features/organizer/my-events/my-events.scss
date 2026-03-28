@@ -1,0 +1,34 @@
+.events-table { display: flex; flex-direction: column; gap: 12px; }
+
+.event-row {
+  border-radius: 10px !important;
+
+  .event-row-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+  }
+
+  .event-row-main {
+    flex: 1;
+
+    h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+
+    .event-row-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #666;
+
+      span { display: flex; align-items: center; gap: 4px; }
+      mat-icon { font-size: 15px; height: 15px; width: 15px; }
+    }
+  }
+
+  .event-row-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}

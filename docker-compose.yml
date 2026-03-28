@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: pfep-postgres
+    environment:
+      POSTGRES_DB: pfep
+      POSTGRES_USER: pfep_user
+      POSTGRES_PASSWORD: pfep_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pfep_user -d pfep"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: pfep-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pfep
+      SPRING_DATASOURCE_USERNAME: pfep_user
+      SPRING_DATASOURCE_PASSWORD: pfep_pass
+      JWT_SECRET: pfep_super_secret_key_that_is_at_least_256_bits_long_for_security
+      JWT_EXPIRATION: 86400000
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
