@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
 import { AdminLayoutComponent } from './admin-layout';
+import { AdminStatsComponent } from './stats/stats';
+import { AdminUsersComponent } from './users/users';
+import { AdminEventsComponent } from './events/admin-events';
+import { ActivityComponent } from './activity/activity';
+import { ProfileComponent } from '../profile/profile';
 
 export const adminRoutes: Routes = [
   {
@@ -7,22 +12,11 @@ export const adminRoutes: Routes = [
     component: AdminLayoutComponent,
     children: [
       { path: '', redirectTo: 'stats', pathMatch: 'full' },
-      {
-        path: 'stats',
-        loadComponent: () => import('./stats/stats').then(m => m.AdminStatsComponent)
-      },
-      {
-        path: 'users',
-        loadComponent: () => import('./users/users').then(m => m.AdminUsersComponent)
-      },
-      {
-        path: 'events',
-        loadComponent: () => import('./events/admin-events').then(m => m.AdminEventsComponent)
-      },
-      {
-        path: 'activity',
-        loadComponent: () => import('./activity/activity').then(m => m.ActivityComponent)
-      }
+      { path: 'stats',    component: AdminStatsComponent },
+      { path: 'users',    component: AdminUsersComponent },
+      { path: 'events',   component: AdminEventsComponent },
+      { path: 'activity', component: ActivityComponent },
+      { path: 'profile',  component: ProfileComponent }
     ]
   }
 ];

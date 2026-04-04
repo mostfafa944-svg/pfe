@@ -1,5 +1,9 @@
 import { Routes } from '@angular/router';
 import { ParticipantLayoutComponent } from './participant-layout';
+import { EventsComponent } from './events/events';
+import { EventDetailComponent } from './event-detail/event-detail';
+import { MyTicketsComponent } from './my-tickets/my-tickets';
+import { ProfileComponent } from '../profile/profile';
 
 export const participantRoutes: Routes = [
   {
@@ -7,18 +11,10 @@ export const participantRoutes: Routes = [
     component: ParticipantLayoutComponent,
     children: [
       { path: '', redirectTo: 'events', pathMatch: 'full' },
-      {
-        path: 'events',
-        loadComponent: () => import('./events/events').then(m => m.EventsComponent)
-      },
-      {
-        path: 'events/:id',
-        loadComponent: () => import('./event-detail/event-detail').then(m => m.EventDetailComponent)
-      },
-      {
-        path: 'my-tickets',
-        loadComponent: () => import('./my-tickets/my-tickets').then(m => m.MyTicketsComponent)
-      }
+      { path: 'events',      component: EventsComponent },
+      { path: 'events/:id',  component: EventDetailComponent },
+      { path: 'my-tickets',  component: MyTicketsComponent },
+      { path: 'profile',     component: ProfileComponent }
     ]
   }
 ];

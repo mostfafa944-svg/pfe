@@ -45,6 +45,10 @@ public class Event {
 
     private String imageUrl;
 
+    private Double latitude;
+
+    private Double longitude;
+
     @Enumerated(EnumType.STRING)
     @Builder.Default
     private EventStatus status = EventStatus.DRAFT;

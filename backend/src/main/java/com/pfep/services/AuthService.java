@@ -74,6 +74,7 @@ public class AuthService {
                 .role(user.getRole())
                 .enabled(user.isEnabled())
                 .createdAt(user.getCreatedAt())
+                .profilePicture(user.getProfilePicture())
                 .build();
 
         return AuthResponse.builder()

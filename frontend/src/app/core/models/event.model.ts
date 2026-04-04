@@ -17,6 +17,8 @@ export interface Event {
   imageUrl?: string;
   category?: string;
   createdAt?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface EventRequest {
@@ -28,6 +30,8 @@ export interface EventRequest {
   capacity: number;
   imageUrl?: string;
   category?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface EventPage {

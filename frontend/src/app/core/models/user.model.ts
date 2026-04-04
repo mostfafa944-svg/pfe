@@ -8,6 +8,7 @@ export interface User {
   role: Role;
   createdAt?: string;
   enabled?: boolean;
+  profilePicture?: string;
 }
 
 export interface UserPage {

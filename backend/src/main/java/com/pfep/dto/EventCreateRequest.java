@@ -29,4 +29,8 @@ public class EventCreateRequest {
     private String category;
 
     private String imageUrl;
+
+    private Double latitude;
+
+    private Double longitude;
 }

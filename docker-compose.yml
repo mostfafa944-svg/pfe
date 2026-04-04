@@ -22,7 +22,7 @@ services:
     build: ./backend
     container_name: pfep-backend
     ports:
-      - "8080:8080"
+      - "9090:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pfep
       SPRING_DATASOURCE_USERNAME: pfep_user

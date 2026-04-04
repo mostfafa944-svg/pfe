@@ -3,29 +3,48 @@
     <mat-icon>menu</mat-icon>
   </button>
 
-  <span class="brand">
+  <span class="brand" (click)="goToDashboard()" style="cursor:pointer">
     <mat-icon class="brand-icon">event</mat-icon>
     {{ title }}
   </span>
 
   <span class="spacer"></span>
 
-  <!-- iOS-style dark/light toggle -->
   <app-theme-toggle style="margin-right: 12px"></app-theme-toggle>
 
   @if (auth.user()) {
-    <button mat-button [matMenuTriggerFor]="userMenu">
-      <mat-icon>account_circle</mat-icon>
+    <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      <div class="nav-avatar">
+        @if (auth.user()?.profilePicture) {
+          <img [src]="avatarSrc" class="nav-avatar-img" alt="Avatar" />
+        } @else {
+          <span class="nav-avatar-initials">{{ initials }}</span>
+        }
+      </div>
       {{ auth.user()?.firstName }} {{ auth.user()?.lastName }}
       <mat-icon>arrow_drop_down</mat-icon>
     </button>
 
     <mat-menu #userMenu="matMenu">
       <div class="menu-header">
-        <p class="menu-name">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</p>
-        <p class="menu-email">{{ auth.user()?.email }}</p>
-        <span class="role-badge">{{ auth.user()?.role }}</span>
+        <div class="menu-avatar">
+          @if (auth.user()?.profilePicture) {
+            <img [src]="avatarSrc" class="menu-avatar-img" alt="Avatar" />
+          } @else {
+            <span class="menu-avatar-initials">{{ initials }}</span>
+          }
+        </div>
+        <div>
+          <p class="menu-name">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</p>
+          <p class="menu-email">{{ auth.user()?.email }}</p>
+          <span class="role-badge">{{ auth.user()?.role }}</span>
+        </div>
       </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="goToProfile()">
+        <mat-icon>manage_accounts</mat-icon>
+        My Profile
+      </button>
       <mat-divider></mat-divider>
       <button mat-menu-item (click)="logout()">
         <mat-icon>logout</mat-icon>

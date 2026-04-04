@@ -43,6 +43,9 @@ public class User {
     @Builder.Default
     private boolean enabled = true;
 
+    @Column(columnDefinition = "TEXT")
+    private String profilePicture;
+
     @CreationTimestamp
     private LocalDateTime createdAt;
 

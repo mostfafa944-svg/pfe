@@ -33,7 +33,7 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
           <mat-form-field appearance="outline">
             <mat-label>Location</mat-label>
-            <input matInput formControlName="location">
+            <input matInput formControlName="location" placeholder="e.g. 123 Main St, Algiers">
             <mat-icon matSuffix>location_on</mat-icon>
             @if (form.get('location')?.hasError('required')) {
               <mat-error>Location is required</mat-error>

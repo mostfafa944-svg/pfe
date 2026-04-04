@@ -31,4 +31,6 @@ public class EventDTO {
     private LocalDateTime createdAt;
     private Integer registeredCount;
     private Integer attendedCount;
+    private Double latitude;
+    private Double longitude;
 }

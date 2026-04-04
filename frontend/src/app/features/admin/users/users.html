@@ -13,7 +13,14 @@
             <th mat-header-cell *matHeaderCellDef>Name</th>
             <td mat-cell *matCellDef="let u">
               <div style="display:flex;align-items:center;gap:10px">
-                <div class="avatar">{{ u.firstName[0] }}{{ u.lastName[0] }}</div>
+                <div class="avatar">
+                  @if (u.profilePicture) {
+                    <img [src]="'data:image/jpeg;base64,' + u.profilePicture"
+                         style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="avatar" />
+                  } @else {
+                    {{ u.firstName[0] }}{{ u.lastName[0] }}
+                  }
+                </div>
                 <div>
                   <p style="font-weight:500">{{ u.firstName }} {{ u.lastName }}</p>
                 </div>

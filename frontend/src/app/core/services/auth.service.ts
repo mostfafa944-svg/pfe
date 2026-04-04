@@ -63,6 +63,12 @@ export class AuthService {
     }
   }
 
+  updateCurrentUser(user: User) {
+    const updated = { ...this._user()!, ...user };
+    localStorage.setItem(this.USER_KEY, JSON.stringify(updated));
+    this._user.set(updated);
+  }
+
   private handleAuth(res: AuthResponse) {
     localStorage.setItem(this.TOKEN_KEY, res.token);
     localStorage.setItem(this.USER_KEY, JSON.stringify(res.user));

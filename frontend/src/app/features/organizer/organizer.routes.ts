@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
 import { OrganizerLayoutComponent } from './organizer-layout';
+import { MyEventsComponent } from './my-events/my-events';
+import { CreateEventComponent } from './create-event/create-event';
+import { ScanQrComponent } from './scan-qr/scan-qr';
+import { AnalyticsComponent } from './analytics/analytics';
+import { ProfileComponent } from '../profile/profile';
 
 export const organizerRoutes: Routes = [
   {
@@ -7,26 +12,12 @@ export const organizerRoutes: Routes = [
     component: OrganizerLayoutComponent,
     children: [
       { path: '', redirectTo: 'my-events', pathMatch: 'full' },
-      {
-        path: 'my-events',
-        loadComponent: () => import('./my-events/my-events').then(m => m.MyEventsComponent)
-      },
-      {
-        path: 'create-event',
-        loadComponent: () => import('./create-event/create-event').then(m => m.CreateEventComponent)
-      },
-      {
-        path: 'edit-event/:id',
-        loadComponent: () => import('./create-event/create-event').then(m => m.CreateEventComponent)
-      },
-      {
-        path: 'scan-qr/:eventId',
-        loadComponent: () => import('./scan-qr/scan-qr').then(m => m.ScanQrComponent)
-      },
-      {
-        path: 'analytics/:eventId',
-        loadComponent: () => import('./analytics/analytics').then(m => m.AnalyticsComponent)
-      }
+      { path: 'my-events',          component: MyEventsComponent },
+      { path: 'create-event',       component: CreateEventComponent },
+      { path: 'edit-event/:id',     component: CreateEventComponent },
+      { path: 'scan-qr/:eventId',   component: ScanQrComponent },
+      { path: 'analytics/:eventId', component: AnalyticsComponent },
+      { path: 'profile',            component: ProfileComponent }
     ]
   }
 ];

@@ -10,7 +10,7 @@ import { NavItem } from '../../shared/components/sidebar/sidebar';
 export class AdminLayoutComponent {
   navItems: NavItem[] = [
     { label: 'Global Stats',  icon: 'dashboard',     route: '/admin/stats' },
-    { label: 'User Mgmt',     icon: 'manage_accounts', route: '/admin/users' },
+    { label: 'User Management', icon: 'manage_accounts', route: '/admin/users' },
     { label: 'All Events',    icon: 'event',          route: '/admin/events' },
     { label: 'Activity Log',  icon: 'history',        route: '/admin/activity' }
   ];

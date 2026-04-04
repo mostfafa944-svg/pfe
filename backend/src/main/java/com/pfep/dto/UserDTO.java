@@ -20,4 +20,5 @@ public class UserDTO {
     private Role role;
     private boolean enabled;
     private LocalDateTime createdAt;
+    private String profilePicture;
 }

@@ -1,16 +1,22 @@
 package com.pfep.controllers;
 
+import com.pfep.dto.ChangePasswordRequest;
+import com.pfep.dto.UpdateProfileRequest;
 import com.pfep.dto.UserDTO;
 import com.pfep.enums.Role;
 import com.pfep.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/users")
@@ -24,6 +30,25 @@ public class UserController {
     @Operation(summary = "Get current user profile")
     public ResponseEntity<UserDTO> getMe() {
         return ResponseEntity.ok(userService.getMe());
+    }
+
+    @PutMapping("/me")
+    @Operation(summary = "Update current user profile")
+    public ResponseEntity<UserDTO> updateMe(@Valid @RequestBody UpdateProfileRequest request) {
+        return ResponseEntity.ok(userService.updateProfile(request));
+    }
+
+    @PatchMapping("/me/password")
+    @Operation(summary = "Change current user password")
+    public ResponseEntity<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        userService.changePassword(request);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/me/avatar")
+    @Operation(summary = "Upload profile picture")
+    public ResponseEntity<UserDTO> uploadAvatar(@RequestParam("file") MultipartFile file) throws IOException {
+        return ResponseEntity.ok(userService.uploadAvatar(file));
     }
 
     @GetMapping

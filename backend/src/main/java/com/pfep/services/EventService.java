@@ -57,6 +57,8 @@ public class EventService {
                 .capacity(request.getCapacity())
                 .category(request.getCategory())
                 .imageUrl(request.getImageUrl())
+                .latitude(request.getLatitude())
+                .longitude(request.getLongitude())
                 .organizer(organizer)
                 .build();
 
@@ -78,6 +80,8 @@ public class EventService {
         event.setCapacity(request.getCapacity());
         event.setCategory(request.getCategory());
         event.setImageUrl(request.getImageUrl());
+        event.setLatitude(request.getLatitude());
+        event.setLongitude(request.getLongitude());
 
         eventRepository.save(event);
         activityLogService.log("UPDATE_EVENT", "Event updated: " + event.getTitle(),
@@ -140,6 +144,8 @@ public class EventService {
                 .organizerId(event.getOrganizer().getId())
                 .organizerName(event.getOrganizer().getFirstName() + " " + event.getOrganizer().getLastName())
                 .createdAt(event.getCreatedAt())
+                .latitude(event.getLatitude())
+                .longitude(event.getLongitude())
                 .build();
     }
 
